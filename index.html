@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Para Clary</title>
-<meta name="claude:search" content="Página de regalo para Clary: su nombre grande en el centro con una frase corta, mientras caen despacio margaritas, ramitas de lavanda y flores cosmos dibujadas. Fondo en degradado lila claro o índigo profundo según el modo. Parecida a una tarjeta digital o postal floral.">
+<meta name="claude:search" content="Página de regalo para Clary: su nombre grande en el centro con una frase corta, mientras caen despacio margaritas, ramitas de lavanda y flores cosmos dibujadas. Fondo en degradado lila claro o índigo profundo según el modo. Al bajar hay una carta de amor y un agradecimiento al final. Parecida a una tarjeta digital o postal floral.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
@@ -35,12 +35,13 @@
   html { scroll-padding-top: env(safe-area-inset-top, 0px); height: 100%; }
   *, *::before, *::after { box-sizing: inherit; }
   body {
-    margin: 0; height: 100%; overflow: hidden;
-    display: grid; place-items: center;
+    margin: 0; min-height: 100%; overflow-x: hidden;
     background-color: var(--bg1);
     background-image:
       radial-gradient(ellipse 90% 60% at 50% 0%, var(--bg3) 0%, transparent 65%),
       linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
     color: var(--ink);
     font-family: 'Jost', system-ui, sans-serif;
   }
@@ -75,18 +76,85 @@
     font-size: clamp(1.3rem, 4.6vw, 1.75rem); line-height: 1.5; color: var(--ink-dim);
   }
 
-  @media (prefers-reduced-motion: reduce) { .fall, .sway { animation: none; } }
+  .screen {
+    position: relative; z-index: 2;
+    min-height: 100vh; min-height: 100svh;
+    display: grid; place-items: center;
+    padding: 2rem 1.25rem;
+  }
+  .cue {
+    position: absolute; left: 50%;
+    bottom: calc(1.4rem + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    font-size: .72rem; letter-spacing: .26em; color: var(--ink-dim);
+    animation: bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, 7px); }
+  }
+  .letter {
+    width: min(92vw, 560px);
+    padding: 2.6rem 1.9rem 2.4rem;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--bg1) 84%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: 0 28px 70px -28px rgba(20,10,60,.45);
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--ink);
+  }
+  .letter h2 { margin: 0 0 1.4rem; font-size: 1.9rem; font-weight: 600; }
+  .letter p { margin: 0 0 1.15rem; font-size: clamp(1.2rem, 4.2vw, 1.4rem); line-height: 1.7; }
+  .letter .sign { margin: 1.6rem 0 0; font-style: italic; color: var(--accent); }
+  .thanks { text-align: center; }
+  .thanks h2 {
+    margin: 0 0 1rem;
+    font-family: 'Cormorant Garamond', serif; font-weight: 600;
+    font-size: clamp(3rem, 14vw, 5.5rem); line-height: 1;
+  }
+  .thanks p {
+    margin: 0 auto; max-width: 24rem;
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: clamp(1.25rem, 4.4vw, 1.6rem); line-height: 1.55; color: var(--ink-dim);
+  }
+  .thanks .heart { display: block; margin-top: 1.4rem; font-size: 1.4rem; color: var(--accent); }
+
+  @media (prefers-reduced-motion: reduce) { .fall, .sway, .cue { animation: none; } }
 </style>
 </head>
 <body>
 
 <div class="rain" id="rain" aria-hidden="true"></div>
 
+<section class="screen">
 <main>
   <h1>Clary</h1>
   <div class="trio" id="trio" aria-hidden="true"></div>
   <p class="phrase">Por pasar 2027, y todos los años que vengan, a tu lado.</p>
 </main>
+<div class="cue" aria-hidden="true">sigue bajando</div>
+</section>
+
+<section class="screen">
+  <article class="letter">
+    <h2>Clary,</h2>
+    <p>No sé en qué momento empezaste a ocupar tanto lugar en mis días, pero ya no me imagino los míos sin ti.</p>
+    <p>Me gusta cómo haces que lo simple se sienta especial: una conversación cualquiera, un silencio tranquilo, una risa que llega sin avisar. Contigo todo se siente más fácil y más mío.</p>
+    <p>No te prometo que todo vaya a ser perfecto. Te prometo que voy a estar, que voy a escucharte y que voy a elegirte, también cuando sea difícil.</p>
+    <p>Este año que empieza quiero pasarlo a tu lado. Y el siguiente. Y todos los que se puedan.</p>
+    <p class="sign">Con todo mi cariño.</p>
+  </article>
+</section>
+
+<section class="screen thanks">
+  <div>
+    <h2>Gracias</h2>
+    <p>Por tu tiempo, por tu risa y por hacer que este año termine bonito.</p>
+    <span class="heart" aria-hidden="true">♡</span>
+  </div>
+</section>
 
 <script>
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
