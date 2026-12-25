@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para Clary</title>
+<meta name="claude:search" content="Página de regalo para Clary: su nombre grande en el centro con una frase corta, mientras caen despacio margaritas, ramitas de lavanda y flores cosmos dibujadas. Fondo en degradado lila claro o índigo profundo según el modo. Parecida a una tarjeta digital o postal floral.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg1:#f6f4ff; --bg2:#ddd6f8; --bg3:#c4b8f0;
+    --ink:#2b2255; --ink-dim:rgba(43,34,85,.76); --accent:#6a56c4;
+    --scrim:rgba(246,244,255,.6);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg1:#121029; --bg2:#25214f; --bg3:#4a3f94;
+      --ink:#f1edff; --ink-dim:rgba(241,237,255,.78); --accent:#b9acf5;
+      --scrim:rgba(18,16,41,.5);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg1:#121029; --bg2:#25214f; --bg3:#4a3f94;
+    --ink:#f1edff; --ink-dim:rgba(241,237,255,.78); --accent:#b9acf5;
+    --scrim:rgba(18,16,41,.5);
+  }
+
+  :root {
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); height: 100%; }
+  *, *::before, *::after { box-sizing: inherit; }
+  body {
+    margin: 0; height: 100%; overflow: hidden;
+    display: grid; place-items: center;
+    background-color: var(--bg1);
+    background-image:
+      radial-gradient(ellipse 90% 60% at 50% 0%, var(--bg3) 0%, transparent 65%),
+      linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+    color: var(--ink);
+    font-family: 'Jost', system-ui, sans-serif;
+  }
+
+  .rain { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+  .fall { position: absolute; top: -18vh; animation: fall linear infinite; will-change: transform; }
+  .sway { animation: sway ease-in-out infinite alternate; filter: drop-shadow(0 3px 5px rgba(30,20,80,.25)); }
+  .sway svg { display: block; }
+  @keyframes fall { to { transform: translate3d(0, 135vh, 0); } }
+  @keyframes sway {
+    from { transform: translateX(-18px) rotate(-26deg); }
+    to   { transform: translateX(18px)  rotate(26deg); }
+  }
+
+  main { position: relative; z-index: 2; text-align: center; padding: 2.5rem 1.5rem; width: min(92vw, 560px); }
+  main::before {
+    content: ""; position: absolute; inset: -10% -6%; z-index: -1;
+    background: radial-gradient(ellipse at center, var(--scrim) 0%, transparent 70%);
+  }
+  .kicker { margin: 0 0 .8rem; font-weight: 300; font-size: .85rem; letter-spacing: .34em; color: var(--accent); }
+  h1 {
+    margin: 0 0 1.3rem;
+    font-family: 'Cormorant Garamond', serif; font-weight: 600;
+    font-size: clamp(4rem, 19vw, 7.5rem); line-height: .95; color: var(--ink);
+  }
+  .trio { display: flex; justify-content: center; align-items: center; gap: .9rem; margin: 0 auto 1.5rem; }
+  .trio::before, .trio::after { content: ""; width: 42px; height: 1px; background: var(--accent); opacity: .6; }
+  .trio span { display: block; width: 26px; height: 26px; }
+  .phrase {
+    margin: 0 auto; max-width: 26rem;
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: clamp(1.3rem, 4.6vw, 1.75rem); line-height: 1.5; color: var(--ink-dim);
+  }
+
+  @media (prefers-reduced-motion: reduce) { .fall, .sway { animation: none; } }
+</style>
+</head>
+<body>
+
+<div class="rain" id="rain" aria-hidden="true"></div>
+
+<main>
+  <h1>Clary</h1>
+  <div class="trio" id="trio" aria-hidden="true"></div>
+  <p class="phrase">Por pasar 2027, y todos los años que vengan, a tu lado.</p>
+</main>
+
+<script>
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+
+  const FLOWERS = {
+    daisy() {
+      const petals = Array.from({length: 12}, (_, i) =>
+        `<ellipse cx="30" cy="13" rx="4.3" ry="11" transform="rotate(${i * 30} 30 30)"/>`).join('');
+      return `<svg viewBox="0 0 60 60" width="100%" height="100%">
+        <g fill="#ffffff" stroke="#d6d1ee" stroke-width=".8">${petals}</g>
+        <circle cx="30" cy="30" r="7.5" fill="#f6c445"/><circle cx="30" cy="30" r="4" fill="#d9951c"/>
+      </svg>`;
+    },
+    lavender(c) {
+      const buds = Array.from({length: 7}, (_, i) => {
+        const y = 14 + i * 6.2;
+        return `<ellipse cx="25.5" cy="${y}" rx="2.7" ry="4.4" transform="rotate(-28 25.5 ${y})"/>
+                <ellipse cx="34.5" cy="${y}" rx="2.7" ry="4.4" transform="rotate(28 34.5 ${y})"/>`;
+      }).join('');
+      return `<svg viewBox="0 0 60 60" width="100%" height="100%">
+        <path d="M30 58 L30 12" stroke="#5f8f58" stroke-width="2.2" stroke-linecap="round"/>
+        <g fill="${c[0]}">${buds}<ellipse cx="30" cy="8" rx="2.7" ry="4.6"/></g>
+      </svg>`;
+    },
+    cosmos(c) {
+      const petals = Array.from({length: 8}, (_, i) =>
+        `<g transform="rotate(${i * 45} 30 30)">
+           <ellipse cx="30" cy="14" rx="7" ry="14" fill="${c[0]}" stroke="${c[1]}" stroke-width=".8"/>
+           <path d="M30 28 L30 6" stroke="${c[1]}" stroke-width=".8" opacity=".6"/>
+         </g>`).join('');
+      return `<svg viewBox="0 0 60 60" width="100%" height="100%">${petals}
+        <circle cx="30" cy="30" r="5" fill="#f6c445"/><circle cx="30" cy="30" r="2.4" fill="#d9951c"/></svg>`;
+    }
+  };
+
+  const PALETTE = {
+    daisy: [null],
+    lavender: [['#9a80dc'], ['#b49be9'], ['#7e63c8'], ['#a98fe3']],
+    cosmos: [['#f48fb1', '#d9608a'], ['#f7a8c4', '#dd6f98'], ['#ec6a9c', '#c84a7e']]
+  };
+
+  const rain = document.getElementById('rain');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const kinds = ['daisy', 'lavender', 'cosmos'];
+
+  for (let i = 0; i < 30; i++) {
+    const kind = kinds[i % 3];
+    const size = 28 + Math.random() * 28;
+    const fall = document.createElement('div');
+    fall.className = 'fall';
+    fall.style.left = (Math.random() * 96) + 'vw';
+    fall.style.width = fall.style.height = size + 'px';
+    const dur = 13 + Math.random() * 11;
+    fall.style.animationDuration = dur + 's';
+    fall.style.animationDelay = (-Math.random() * dur) + 's';
+
+    const sway = document.createElement('div');
+    sway.className = 'sway';
+    sway.style.width = sway.style.height = '100%';
+    sway.style.animationDuration = (3 + Math.random() * 2.5) + 's';
+    sway.style.animationDelay = (-Math.random() * 4) + 's';
+    sway.innerHTML = FLOWERS[kind](pick(PALETTE[kind]));
+
+    if (reduce) {
+      fall.style.top = (Math.random() * 90) + 'vh';
+      fall.style.opacity = '.55';
+    }
+    fall.appendChild(sway);
+    rain.appendChild(fall);
+  }
+
+  document.getElementById('trio').innerHTML = kinds.map(k =>
+    `<span>${FLOWERS[k](PALETTE[k][0])}</span>`).join('');
+</script>
+
+</body>
+</html>
